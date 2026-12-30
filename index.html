@@ -7,9 +7,9 @@ body{margin:0;background:#e8ebe6;color:#163936;font:14px 'Segoe UI',sans-serif}c
 #switch button[aria-pressed=true]{background:#154f47;color:white}
 #legend{position:fixed;left:16px;top:16px;color:#143934;background:#fffef9f7;border-radius:14px;box-shadow:0 4px 18px #172a2825;padding:13px 15px;font-size:14px;line-height:1.55}
 #legend strong{display:block;margin-bottom:3px}#legend span{font-size:13px;color:#465b54}
-i{display:inline-block;width:25px;height:7px;vertical-align:middle;border-radius:5px;margin-right:8px;background:#a74c13}
-#legend div:nth-of-type(2) i{background:#ffdf00;box-shadow:0 0 0 1px #805d00}
-#legend div:nth-of-type(3) i{background:#d51433}
+#legend i{display:inline-block;width:28px;height:8px;vertical-align:middle;border-radius:6px;margin-right:9px;background:#0066FF;box-shadow:0 0 0 1px #fff,0 0 0 2px #16393624}
+#legend div:nth-of-type(2) i{background:#ffdf00;box-shadow:0 0 0 .7px #805d00,0 0 0 1.8px #fff}
+#legend div:nth-of-type(3) i{background:#ff2438}
 body.actual footer{display:none}
 @media(min-width:601px){header{left:auto;right:82px}#legend{top:auto;bottom:15px}}
 @media(max-width:600px){header{padding:7px}h1{font-size:17px;margin:1px 0 5px}header small{display:none}
@@ -93,19 +93,19 @@ function drawFacts(){
  const W=innerWidth,H=innerHeight,r=Math.min(devicePixelRatio,2),k=W/w,c=Math.cos(a),s=Math.sin(a),st=Math.sin(t),ct=flat?0:Math.cos(t);
  if(overlay.width!==Math.round(W*r)||overlay.height!==Math.round(H*r)){overlay.width=Math.round(W*r);overlay.height=Math.round(H*r)}
  paint.setTransform(r,0,0,r,0,0);paint.clearRect(0,0,W,H);paint.lineJoin=paint.lineCap='round';
- let size=Math.max(W<600?3.6:5,Math.min(24,k*10));
+ const size=Math.max(W<600?4.7:6.4,Math.min(27,k*11)),rim=W<600?1:1.3;
  let parts=routes.map(([id,n,points])=>{
   let path=new Path2D();
   points.forEach(([u,v,z],j)=>{u-=x;v-=y;let X=W/2+(u*c-v*s)*k,Y=H/2-((u*s+v*c)*st+z*ct)*k;if(j)path.lineTo(X,Y);else path.moveTo(X,Y)});
   return [n,path]
  });
- paint.lineWidth=size+1.6;paint.strokeStyle='#fffc';paint.setLineDash([]);
- for(let [,p] of parts)paint.stroke(p);
+ paint.strokeStyle='#fff';paint.setLineDash([]);
+ for(let [m,p] of parts){paint.lineWidth=size+2*rim+(m===2?1.4:0);paint.stroke(p)}
  for(let n of [3,2,1]){
-  if(n===2){paint.lineWidth=size+1.6;paint.strokeStyle='#795900';paint.setLineDash([]);for(let [m,p] of parts)if(m===2)paint.stroke(p)}
-  paint.lineWidth=size;paint.strokeStyle=['','#d51433','#ffdf00','#a74c13'][n];paint.setLineDash([]);
+  if(n===2){paint.lineWidth=size+1.4;paint.strokeStyle='#805d00';paint.setLineDash([]);for(let [m,p] of parts)if(m===2)paint.stroke(p)}
+  paint.lineWidth=size;paint.strokeStyle=['','#ff2438','#ffdf00','#0066FF'][n];paint.setLineDash([]);
   for(let [m,p] of parts)if(n===m)paint.stroke(p);
-  if(n!==3&&size>=5){paint.lineWidth=size*.19;paint.strokeStyle='#fff';paint.setLineDash([n===1?.1:size*.83,size*.75]);for(let [m,p] of parts)if(n===m)paint.stroke(p)}
+  if(n!==3&&size>=4.5){paint.lineWidth=size*.18;paint.strokeStyle='#fff';paint.setLineDash([n===1?.1:size*.83,size*.75]);for(let [m,p] of parts)if(n===m)paint.stroke(p)}
  }
 }
 function draw(){pending=false;if(!render)return;let r=Math.min(devicePixelRatio,1.25);if(cv.width!=Math.round(innerWidth*r)||cv.height!=Math.round(innerHeight*r)){cv.width=Math.round(innerWidth*r);cv.height=Math.round(innerHeight*r)}render();drawFacts();
